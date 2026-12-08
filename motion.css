@@ -1,0 +1,194 @@
+/* ELTEG motion: short entrances, scroll reveals and direct interaction feedback. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-quick: 180ms;
+  --motion-ui: 280ms;
+}
+
+@keyframes elteg-rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes elteg-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes elteg-diagram-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes elteg-draw {
+  from { stroke-dasharray: var(--path-length); stroke-dashoffset: var(--path-length); }
+  to { stroke-dasharray: var(--path-length); stroke-dashoffset: 0; }
+}
+@keyframes elteg-marker-enter {
+  from { opacity: 0; transform: scale(.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes elteg-tooltip-enter {
+  from { opacity: 0; transform: translateY(-5px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes elteg-leader-flow {
+  to { stroke-dashoffset: -16; }
+}
+@keyframes elteg-dialog-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes elteg-drawer-enter {
+  from { opacity: .4; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes elteg-cart-bump {
+  0%, 100% { transform: scale(1); }
+  38% { transform: scale(1.3); background: var(--sand); color: var(--navy); }
+  68% { transform: scale(.94); }
+}
+
+/* Entrances replay on navigation; an in-place update stays visually stable. */
+.motion-enter.page { animation: elteg-fade 240ms ease-out; }
+.motion-enter .page-head > * { animation: elteg-rise 500ms var(--motion-ease) backwards; }
+.motion-enter .page-head h1 { animation-delay: 55ms; }
+.motion-enter .page-head .lead { animation-delay: 110ms; }
+.motion-enter .hero-copy > * { animation: elteg-rise 680ms var(--motion-ease) backwards; }
+.motion-enter .hero-copy h1 { animation-delay: 70ms; }
+.motion-enter .hero-copy .lead { animation-delay: 140ms; }
+.motion-enter .hero-search { animation-delay: 210ms; }
+.motion-enter .elevator-finder { animation: elteg-diagram-enter 800ms var(--motion-ease) 120ms backwards; }
+.motion-enter .diagram-context path { animation: elteg-draw 1000ms var(--motion-ease) 180ms backwards; }
+.motion-enter .diagram-marker .marker-disc,
+.motion-enter .diagram-marker .marker-number { animation: elteg-marker-enter 380ms var(--motion-ease) var(--marker-delay, 140ms) backwards; }
+.marker-disc, .marker-number { transform-box: fill-box; transform-origin: center; }
+.motion-reveal { opacity: 0; }
+.motion-reveal.is-revealed { opacity: 1; animation: elteg-rise 560ms var(--motion-ease) var(--reveal-delay, 0ms) backwards; }
+.motion-reveal:focus-within { opacity: 1; animation-delay: 0ms; }
+
+/* Buttons respond without changing the surrounding layout. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--motion-ui), background var(--motion-ui), border-color var(--motion-ui), box-shadow var(--motion-ui), transform var(--motion-ui) var(--motion-ease);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(105deg, transparent 20%, #ffffff24 48%, transparent 76%);
+  transform: translateX(-135%);
+  transition: transform 520ms var(--motion-ease);
+  pointer-events: none;
+}
+.btn .icon, .icon-btn .icon, .cart-button .icon { transition: transform var(--motion-ui) var(--motion-ease); }
+.icon-btn, .cart-button, .quantity button, .gallery-thumb, .tabs button, .pill {
+  transition: background var(--motion-quick), color var(--motion-quick), border-color var(--motion-ui), box-shadow var(--motion-ui), transform var(--motion-ui) var(--motion-ease);
+}
+.main-nav a, .text-link, .alternative-paths a, .dialog-nav a { transition: color var(--motion-quick), transform var(--motion-ui) var(--motion-ease); }
+.main-nav a::after {
+  content: '';
+  height: 2px;
+  background: var(--sand);
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-ui) var(--motion-ease);
+}
+.main-nav a.active::after, .main-nav a:focus-visible::after { transform: scaleX(1); }
+.text-link { transition: color var(--motion-quick), text-underline-offset var(--motion-ui); }
+.search-form, .field input, .field select, .field textarea, select.control {
+  transition: border-color var(--motion-ui), box-shadow var(--motion-ui), background var(--motion-ui);
+}
+.search-form:focus-within { box-shadow: 0 6px 24px #22333d12; border-color: var(--blue); }
+.field :is(input, select, textarea):focus, select.control:focus { border-color: var(--blue); box-shadow: 0 0 0 3px #34479810; }
+
+/* Product imagery moves inside a fixed frame; the row keeps its alignment. */
+.product-art svg { transition: transform 600ms var(--motion-ease); transform-origin: center; }
+.product-row, .featured-product, .journal-teaser, .article-row { position: relative; transition: border-color var(--motion-ui); }
+.product-row::before {
+  content: '';
+  position: absolute;
+  inset: 8px -12px;
+  background: #f5f5f270;
+  border: 1px solid #e09a5b50;
+  border-radius: 4px;
+  opacity: 0;
+  transform: scale(.985);
+  transition: opacity var(--motion-ui), transform var(--motion-ui) var(--motion-ease);
+  pointer-events: none;
+  z-index: -1;
+}
+.product-row { isolation: isolate; }
+.product-name a, .featured-copy h3, .journal-teaser h3, .article-row h2 { transition: color var(--motion-ui); }
+.category-item { position: relative; transition: color var(--motion-ui), background var(--motion-ui); }
+.category-item::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--motion-ease);
+}
+.category-item .icon, .category-item .cat-index { transition: transform var(--motion-ui) var(--motion-ease), color var(--motion-ui); }
+.ai-prompt { transition: border-color var(--motion-ui), box-shadow var(--motion-ui); }
+
+/* Keep the diagram's physical targets still while the selection responds. */
+.part-solid, .part-line, .part-detail { transition-duration: 240ms; }
+.diagram-part .part-art { transition: opacity 240ms, filter 240ms; }
+.diagram-part.is-active:not(:focus-visible) .part-art { filter: drop-shadow(0 1px 3px #e09a5b80); }
+.marker-disc { transition: fill 220ms, stroke 220ms, transform 320ms var(--motion-ease); }
+.diagram-marker.is-active .marker-disc { transform: scale(1.16); }
+.diagram-marker.is-active .diagram-leader { stroke-dasharray: 5 3; animation: elteg-leader-flow 800ms linear 2; }
+.diagram-tooltip:not([hidden]) { animation: elteg-tooltip-enter 180ms var(--motion-ease); }
+.diagram-key-list a { transition: background 180ms, color 180ms, transform 220ms var(--motion-ease); }
+.diagram-key[open] .diagram-key-list { animation: elteg-rise 280ms var(--motion-ease); }
+
+/* Panels and feedback animate immediately; their controls remain usable. */
+dialog[open] { animation: elteg-dialog-enter 280ms var(--motion-ease); }
+dialog.drawer[open] { animation: elteg-drawer-enter 380ms var(--motion-ease); }
+dialog[open]::backdrop { animation: elteg-fade 220ms ease-out; }
+.header-search:not(.hidden) { animation: elteg-rise 260ms var(--motion-ease); }
+.detail-tab:not(.hidden) { animation: elteg-rise 260ms var(--motion-ease); }
+.toast { transition: opacity 240ms ease-out, transform 320ms var(--motion-ease), visibility 240ms; }
+.motion-bump { animation: elteg-cart-bump 420ms var(--motion-ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 7px 18px #22333d1f; }
+  .btn:not(:disabled):hover::before { transform: translateX(135%); }
+  .btn:not(:disabled):hover .icon { transform: translateY(-1px); }
+  .icon-btn:hover .icon, .cart-button:hover .icon { transform: translateY(-2px); }
+  .main-nav a:hover::after, .category-item:hover::after { transform: scaleX(1); }
+  .text-link:hover { text-underline-offset: 8px; }
+  .alternative-paths a:hover { transform: translateY(-2px); color: #a75b22; }
+  .category-item:hover .cat-index { color: #a75b22; transform: translateX(3px); }
+  .category-item:hover .icon { transform: translateX(5px); }
+  .product-row:hover::before, .product-row:focus-within::before { opacity: 1; transform: scale(1); }
+  .product-row:hover .product-art svg, .featured-product:hover .product-art svg,
+  .article-row:hover .product-art svg { transform: scale(1.055) rotate(-1deg); }
+  .product-row:hover .product-name a, .featured-product:hover .featured-copy h3,
+  .journal-teaser:hover h3, .article-row:hover h2 { color: #a75b22; }
+  .featured-product:hover, .journal-teaser:hover, .article-row:hover { border-color: var(--sand); }
+  .gallery-thumb:hover { transform: translateY(-3px); border-color: var(--sand); }
+  .pill:hover { background: #fff0df; border-color: var(--sand); transform: translateY(-1px); }
+  .pill:hover .icon { transform: rotate(90deg); }
+  .pill .icon { transition: transform var(--motion-ui) var(--motion-ease); }
+  .tabs button:hover { color: #a75b22; border-color: var(--sand); }
+  .ai-prompt:hover { border-color: var(--sand); box-shadow: 0 10px 32px #10232b30; }
+  .dialog-nav a:hover, .diagram-key-list a:hover { transform: translateX(4px); }
+}
+.btn:not(:disabled):active { transform: translateY(1px) scale(.98); box-shadow: none; transition-duration: 90ms; }
+.icon-btn:active, .cart-button:active, .quantity button:not(:disabled):active { transform: scale(.94); transition-duration: 90ms; }
+.btn:focus-visible::before { transform: translateX(135%); }
+.category-item:focus-visible::after { transform: scaleX(1); }
+
+@media print {
+  .motion-reveal { opacity: 1; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

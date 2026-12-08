@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ELTEG</title>
+  <rect width="64" height="64" rx="12" fill="#22333D"/>
+  <g transform="translate(14 16) scale(.1925)" fill="#E09A5B">
+    <path d="M6 0H187V35H43V134Q43 139 49 139H187V174H49Q0 174 0 125V6Q0 0 6 0Z"/>
+    <path d="M63 70H178V104H56Z"/>
+  </g>
+</svg>

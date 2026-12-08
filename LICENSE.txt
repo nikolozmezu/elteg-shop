@@ -1,0 +1,52 @@
+ELTEG Design Preview License — All Rights Reserved
+
+Copyright (c) 2026 nikolozmezu.
+Permission requests: nikamezrnishvili12@gmail.com
+
+This notice applies to the project-specific website code, visual layouts,
+styles, illustrations and documentation in this repository, to the extent
+that those rights are held by the repository owner (the "Materials").
+Third-party materials are addressed separately below.
+
+1. Limited permission to review
+
+You may view and interact with the published ELTEG design preview, inspect
+its source, and run an unchanged local copy solely for private evaluation
+and feedback to the repository owner. You may share a link to the official
+repository or published preview. Keep all copyright and license notices.
+
+2. Other uses require prior written permission
+
+Except for the limited review permission above, no permission is granted
+to copy, reproduce, modify, adapt, redistribute, sublicense, sell, deploy
+or use the Materials, in whole or in part, in another website, product,
+template, design system or commercial or noncommercial project without
+the repository owner's prior written permission. Attribution alone does
+not grant permission. Do not present the Materials as your own work or
+remove their copyright or license notices.
+
+3. GitHub and applicable law
+
+These conditions do not limit rights granted by applicable law or the
+GitHub Terms of Service, including the platform's rights to host the
+repository and users' rights to view and fork a public repository on
+GitHub. Making a fork does not itself grant permission to use the design
+in a separate product or deploy a competing copy.
+
+4. Third-party materials and trademarks
+
+Bundled FiraGO and Inter fonts remain under the SIL Open Font License 1.1;
+their accompanying licenses and copyright notices control those files.
+See THIRD_PARTY_NOTICES.md and assets/fonts/ for the full notices.
+ELTEG branding and other third-party rights remain with their respective
+owners. This license grants no separate trademark or branding license
+and does not replace any third-party license.
+
+5. Preview status
+
+The Materials are a demonstration prototype, provided "as is", without
+warranty of any kind, to the extent permitted by applicable law. Product
+data, prices, compatibility and purchase flows are illustrative.
+
+All rights not expressly granted above are reserved. This is a proprietary
+preview license, not an open-source license.
